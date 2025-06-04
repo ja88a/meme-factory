@@ -10,11 +10,11 @@ import {
   Textarea,
   VStack,
 } from "@chakra-ui/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MemeEditor } from "../../components/meme-editor";
 import { useMemo, useState } from "react";
+import { MemeEditor } from "../../components/meme-editor";
 import { MemePictureProps } from "../../components/meme-picture";
-import { Plus, Trash } from "@phosphor-icons/react";
 
 export const Route = createFileRoute("/_authentication/create")({
   component: CreateMemePage,
@@ -65,7 +65,7 @@ function CreateMemePage() {
   return (
     <Flex width="full" height="full">
       <Box flexGrow={1} height="full" p={4} overflowY="auto">
-        <VStack spacing={5} align="stretch">
+        <VStack gap={5} align="stretch">
           <Box>
             <Heading as="h2" size="md" mb={2}>
               Upload your picture
@@ -98,40 +98,41 @@ function CreateMemePage() {
                 <IconButton
                   onClick={() => handleDeleteCaptionButtonClick(index)}
                   aria-label="Delete caption"
-                  icon={<Icon as={Trash} />}
-                />
+                >
+                  <Icon as={TrashIcon} />
+                </IconButton>
               </Flex>
             ))}
             <Button
               colorScheme="cyan"
-              leftIcon={<Icon as={Plus} />}
               variant="ghost"
               size="sm"
               width="full"
               onClick={handleAddCaptionButtonClick}
-              isDisabled={memePicture === undefined}
+              disabled={memePicture === undefined}
             >
+              <Icon as={PlusIcon} mr={2} />
               Add a caption
             </Button>
           </VStack>
         </Box>
         <HStack p={4}>
-          <Button
-            as={Link}
-            to="/"
-            colorScheme="cyan"
-            variant="outline"
-            size="sm"
-            width="full"
-          >
-            Cancel
-          </Button>
+          <Link to="/">
+            <Button
+              colorScheme="cyan"
+              variant="outline"
+              size="sm"
+              width="full"
+            >
+              Cancel
+            </Button>
+          </Link>
           <Button
             colorScheme="cyan"
             size="sm"
             width="full"
             color="white"
-            isDisabled={memePicture === undefined}
+            disabled={memePicture === undefined}
           >
             Submit
           </Button>

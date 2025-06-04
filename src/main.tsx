@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { ChakraProvider } from "@chakra-ui/react";
-import { theme } from "./config/theme";
+import theme from "./config/theme";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 // Import the generated route tree
@@ -38,7 +38,7 @@ if (!rootElement.innerHTML) {
   root.render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>
-        <ChakraProvider theme={theme}>
+        <ChakraProvider value={theme}>
           <AuthenticationProvider>
             <InnerApp />
           </AuthenticationProvider>

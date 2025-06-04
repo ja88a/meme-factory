@@ -1,12 +1,10 @@
+import { FormControl, FormErrorMessage, FormLabel } from "@chakra-ui/form-control";
 import {
-  Flex,
-  FormControl,
-  FormLabel,
-  Heading,
-  Text,
-  Input,
   Button,
-  FormErrorMessage,
+  Flex,
+  Heading,
+  Input,
+  Text,
 } from "@chakra-ui/react";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
@@ -29,7 +27,7 @@ function renderError(error: Error) {
   }
   return (
     <FormErrorMessage>
-      An unknown error occured, please try again later
+      An unknown error occurred, please try again later
     </FormErrorMessage>
   );
 }
@@ -102,7 +100,7 @@ export const LoginPage: React.FC = () => {
             size="sm"
             type="submit"
             width="full"
-            isLoading={isPending}
+            loading={isPending}
           >
             Login
           </Button>

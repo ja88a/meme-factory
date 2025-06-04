@@ -1,5 +1,6 @@
 import { vi } from "vitest";
-import { act, fireEvent, waitFor, screen } from "@testing-library/react";
+import { act } from "@testing-library/react";
+import { screen, fireEvent, waitFor } from "@testing-library/dom";
 import { renderWithRouter } from "../utils";
 import { LoginPage } from "../../routes/login";
 import {
@@ -7,7 +8,7 @@ import {
   AuthenticationState,
 } from "../../contexts/authentication";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ChakraProvider } from "@chakra-ui/react";
+import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
 import { ListenerFn, RouterEvents } from "@tanstack/react-router";
 
 type RenderLoginPageParams = {
@@ -28,9 +29,9 @@ describe("routes/login", () => {
       return renderWithRouter({
         onNavigate,
         currentUrl: currentPath,
-        component: LoginPage,
+        component: () => <LoginPage />,
         Wrapper: ({ children }) => (
-          <ChakraProvider>
+          <ChakraProvider value={defaultSystem}>
             <QueryClientProvider client={new QueryClient()}>
               <AuthenticationContext.Provider
                 value={{

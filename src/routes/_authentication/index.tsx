@@ -1,19 +1,21 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { Avatar } from "@chakra-ui/avatar";
+import { StackDivider } from "@chakra-ui/layout";
 import {
-  Avatar,
   Box,
-  Collapse,
   Flex,
   Icon,
+  Input,
   LinkBox,
   LinkOverlay,
-  StackDivider,
   Text,
-  Input,
   VStack,
 } from "@chakra-ui/react";
-import { CaretDown, CaretUp, Chat } from "@phosphor-icons/react";
+import { Collapse } from "@chakra-ui/transition";
+import { CaretDownIcon, CaretUpIcon, ChatIcon } from "@phosphor-icons/react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+import { jwtDecode } from "jwt-decode";
+import { useState } from "react";
 import { format } from "timeago.js";
 import {
   createMemeComment,
@@ -24,11 +26,9 @@ import {
   getUserById,
   GetUserByIdResponse,
 } from "../../api";
-import { useAuthToken } from "../../contexts/authentication";
 import { Loader } from "../../components/loader";
 import { MemePicture } from "../../components/meme-picture";
-import { useState } from "react";
-import { jwtDecode } from "jwt-decode";
+import { useAuthToken } from "../../contexts/authentication";
 
 export const MemeFeedPage: React.FC = () => {
   const token = useAuthToken();
@@ -98,7 +98,7 @@ export const MemeFeedPage: React.FC = () => {
         p={4}
         width="full"
         maxWidth={800}
-        divider={<StackDivider border="gray.200" />}
+        separator={<StackDivider border="gray.200" />}
       >
         {memes?.map((meme) => {
           return (
@@ -150,13 +150,13 @@ export const MemeFeedPage: React.FC = () => {
                     </LinkOverlay>
                     <Icon
                       as={
-                        openedCommentSection !== meme.id ? CaretDown : CaretUp
+                        openedCommentSection !== meme.id ? CaretDownIcon : CaretUpIcon
                       }
                       ml={2}
                       mt={1}
                     />
                   </Flex>
-                  <Icon as={Chat} />
+                  <Icon as={ChatIcon} />
                 </Flex>
               </LinkBox>
               <Collapse in={openedCommentSection === meme.id} animateOpacity>
@@ -194,7 +194,7 @@ export const MemeFeedPage: React.FC = () => {
                     </Flex>
                   </form>
                 </Box>
-                <VStack align="stretch" spacing={4}>
+                <VStack align="stretch" gap={4}>
                   {meme.comments.map((comment) => (
                     <Flex key={comment.id}>
                       <Avatar

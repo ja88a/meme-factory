@@ -1,5 +1,5 @@
-import { Box, Text, useDimensions } from "@chakra-ui/react";
-import { useMemo, useRef } from "react";
+import { Box, Text } from "@chakra-ui/react";
+import { useMemo, useRef, useState, useLayoutEffect } from "react";
 
 export type MemePictureProps = {
   pictureUrl: string;
@@ -21,8 +21,19 @@ export const MemePicture: React.FC<MemePictureProps> = ({
   dataTestId = '',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const dimensions = useDimensions(containerRef, true);
-  const boxWidth = dimensions?.borderBox.width;
+  const [boxWidth, setBoxWidth] = useState<number>(0);
+
+  useLayoutEffect(() => {
+    const updateDimensions = () => {
+      if (containerRef.current) {
+        setBoxWidth(containerRef.current.offsetWidth);
+      }
+    };
+
+    updateDimensions();
+    window.addEventListener('resize', updateDimensions);
+    return () => window.removeEventListener('resize', updateDimensions);
+  }, []);
 
   const { height, fontSize, texts } = useMemo(() => {
     if (!boxWidth) {

@@ -1,5 +1,5 @@
 import { screen, waitFor } from "@testing-library/react";
-import { ChakraProvider } from "@chakra-ui/react";
+import { ChakraProvider, createSystem, defaultConfig } from "@chakra-ui/react";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { AuthenticationContext } from "../../../contexts/authentication";
 import { MemeFeedPage } from "../../../routes/_authentication/index";
@@ -9,9 +9,9 @@ describe("routes/_authentication/index", () => {
   describe("MemeFeedPage", () => {
     function renderMemeFeedPage() {
       return renderWithRouter({
-        component: MemeFeedPage,
+        component: () => <MemeFeedPage />,
         Wrapper: ({ children }) => (
-          <ChakraProvider>
+          <ChakraProvider value={createSystem(defaultConfig)}>
             <QueryClientProvider client={new QueryClient()}>
               <AuthenticationContext.Provider
                 value={{

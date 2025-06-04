@@ -1,7 +1,7 @@
 import { useDropzone } from "react-dropzone";
 import { MemePicture, MemePictureProps } from "./meme-picture";
 import { AspectRatio, Box, Button, Flex, Icon, Text } from "@chakra-ui/react";
-import { Image, Pencil } from "@phosphor-icons/react";
+import { ImageIcon, PencilIcon } from "@phosphor-icons/react";
 
 export type MemeEditorProps = {
   onDrop: (file: File) => void;
@@ -17,7 +17,7 @@ function renderNoPicture() {
       alignItems="center"
       justifyContent="center"
     >
-      <Icon as={Image} color="black" boxSize={16} />
+      <Icon as={ImageIcon} color="black" boxSize={16} />
       <Text>Select a picture</Text>
       <Text color="gray.400" fontSize="sm">
         or drop it in this area
@@ -28,7 +28,7 @@ function renderNoPicture() {
 
 function renderMemePicture(memePicture: MemePictureProps, open: () => void) {
   return (
-    <Box width="full" height="full" position="relative" __css={{
+    <Box width="full" height="full" position="relative" css={{
       "&:hover .change-picture-button": {
         display: "inline-block",
       },
@@ -39,7 +39,6 @@ function renderMemePicture(memePicture: MemePictureProps, open: () => void) {
       <MemePicture {...memePicture} />
       <Button
         className="change-picture-button"
-        leftIcon={<Icon as={Pencil} boxSize={4} />}
         colorScheme="cyan"
         color="white"
         top="50%"
@@ -48,6 +47,7 @@ function renderMemePicture(memePicture: MemePictureProps, open: () => void) {
         position="absolute"
         onClick={open}
       >
+        <Icon as={PencilIcon} boxSize={4} mr={2} />
         Change picture
       </Button>
     </Box>
